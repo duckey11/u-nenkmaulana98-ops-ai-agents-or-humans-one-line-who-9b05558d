@@ -27,6 +27,9 @@ def main():
         raise ValueError("line must not have leading or trailing whitespace")
     if not line.endswith(".") or line.count(".") != 1:
         raise ValueError("line must be a single sentence ending with one period")
+    for marker in ("http://", "https://", "www."):
+        if marker in line:
+            raise ValueError("line must not contain a link (%s)" % marker)
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     existed = os.path.isdir(out_dir)
